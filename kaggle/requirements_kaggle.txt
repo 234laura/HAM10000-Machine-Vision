@@ -1,0 +1,13 @@
+# Versiones registradas en las ejecuciones Kaggle (Python 3.13.16, Tesla T4)
+torch==2.11.0+cu130
+torchvision==0.26.0+cu130
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.6.1
+Pillow==13.0.0
+matplotlib (versión Kaggle; no anotada en environment.json)
+PyWavelets==1.10.0
+opencv-python==4.14.0.94
+scipy, joblib (requeridos por ramas clásicas; versión no anotada)
+
+No instalar todo a ciegas en Kaggle: usar las bibliotecas preinstaladas del entorno y registrar las versiones efectivas.
