@@ -101,13 +101,26 @@ El brazo 5B logró mayor accuracy y macro-F1 de validación, pero redujo el reca
 
 ![Comparación fase 5B](figures/Validacion_comparacion_5B_macroF1.png)
 
-Las demás matrices, curvas e intervalos están en [`figures/`](figures/) y [`results/`](results/); los resultados completos se distribuyen mediante los activos indicados en [`releases/README.md`](releases/README.md).
+Las demás matrices, curvas e intervalos están en [`figures/`](figures/) y [`results/`](results/). Los tres archivos experimentales disponibles en v1.0 y los cinco pendientes se identifican en [`releases/README.md`](releases/README.md).
+
+## Descargas de la Release privada v1.0
+
+Los enlaces requieren acceso a este repositorio privado. La [página de la Release](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/v1.0) incluye atribución y condiciones de uso no comercial.
+
+| Archivo | Para qué sirve |
+|---|---|
+| [Fase_00_Datos_y_split.zip](https://github.com/234laura/HAM10000-Machine-Vision/releases/download/v1.0/Fase_00_Datos_y_split.zip) | Auditoría, partición por lesión y manifiestos congelados. |
+| [Fase_01_Baseline_clasico.zip](https://github.com/234laura/HAM10000-Machine-Vision/releases/download/v1.0/Fase_01_Baseline_clasico.zip) | Descriptores de color, Fourier y Wavelet; Random Forest y validación. |
+| [Fase_06_Evaluacion_final_test.zip](https://github.com/234laura/HAM10000-Machine-Vision/releases/download/v1.0/Fase_06_Evaluacion_final_test.zip) | Evaluación oficial de test: métricas, predicciones y figuras. |
+| [SHA256SUMS_RELEASE.txt](https://github.com/234laura/HAM10000-Machine-Vision/releases/download/v1.0/SHA256SUMS_RELEASE.txt) | Huellas de los ocho originales; cinco están documentados pero aún no publicados. |
+
+Los ZIP de fases **2, 3–4, 5 y 5B**, y `final_model.pt`, están pendientes de publicación por **verificación de licencias de pesos preentrenados**. Sus tamaños y SHA-256 se conservan en el [manifiesto](releases/README.md). Esta ausencia no obedece a un problema técnico.
 
 ## Reproducir la demostración en Kaggle
 
 La demostración ya ejecutada está en [`notebooks/07_Demostracion_aleatoria.ipynb`](notebooks/07_Demostracion_aleatoria.ipynb). Para volver a ejecutarla **sin entrenar ni repetir el test completo**:
 
-1. Añadir como cuatro Inputs de Kaggle: HAM10000 original; [`kaggle/VM_KAGGLE_INPUT.zip`](kaggle/VM_KAGGLE_INPUT.zip); el activo `Fase_05_Optimizacion_y_modelo_congelado.zip`; y el activo `Fase_06_Evaluacion_final_test.zip` de la Release. Crear datasets privados de Kaggle para los ZIP si es necesario.
+1. Añadir como cuatro Inputs de Kaggle: HAM10000 original; [`kaggle/VM_KAGGLE_INPUT.zip`](kaggle/VM_KAGGLE_INPUT.zip); el ZIP original `Fase_05_Optimizacion_y_modelo_congelado.zip` de la entrega local, cargado como dataset privado de Kaggle por el equipo autorizado; y el [ZIP de fase 6](https://github.com/234laura/HAM10000-Machine-Vision/releases/download/v1.0/Fase_06_Evaluacion_final_test.zip). El ZIP de fase 5 no está en esta Release por la verificación de licencias pendiente.
 2. Activar GPU T4, abrir una copia del notebook de demostración y ejecutar sus celdas. Verificar que muestre la huella del checkpoint congelado antes de la inferencia.
 3. `SELECTION_SEED = 1` reproduce la selección de dos imágenes por clase y de lesiones distintas. La corrida archivada obtuvo **12/14 aciertos (85,71 %)**, una muestra ilustrativa; errores y aciertos se muestran sin sustitución.
 4. Cambiar `IMAGE_PATH` en la última celda y ejecutar **sólo esa celda** para clasificar otra imagen individual. Las métricas oficiales se leen del ZIP de fase 6; no se recalculan sobre todo test.
@@ -122,15 +135,15 @@ Los notebooks de entrenamiento y de evaluación final se conservan como **eviden
 | [`src/`](src/) y [`tests/`](tests/) | Código experimental comentado y pruebas sintéticas; [`docs/CODIGO_Y_NOTEBOOKS.md`](docs/CODIGO_Y_NOTEBOOKS.md) explica responsabilidades y límites. |
 | [`kaggle/`](kaggle/) | Paquete pequeño de código/manifiestos para Input y dependencias registradas. |
 | [`results/`](results/) y [`figures/`](figures/) | Tablas consolidadas, métricas oficiales, intervalos y figuras seleccionadas. |
-| [`models/`](models/) | Configuración y manifiesto del modelo congelado; el `.pt` se propone para Release. |
+| [`models/`](models/) | Configuración y manifiesto del modelo congelado; la publicación del `.pt` está pendiente de verificar su licencia. |
 | [`docs/GUIA_EXPLICATIVA.md`](docs/GUIA_EXPLICATIVA.md) | Métodos y explicación individual de notebooks y ZIP. |
 | [`docs/INFORME_FINAL.md`](docs/INFORME_FINAL.md) | Borrador académico **complementario**, no requisito obligatorio del profesor. |
 | [`docs/INVENTARIO_TAMANOS.md`](docs/INVENTARIO_TAMANOS.md) | Tamaños exactos de la entrega original y activos propuestos. |
 | [`docs/PLAN_PUBLICACION.md`](docs/PLAN_PUBLICACION.md) | Comandos y controles para publicar más adelante, tras decidir visibilidad. |
 | [`presentation/README.md`](presentation/README.md) | **Enlace reservado** para la presentación PDF; aún no elaborada. |
 | [`demo/README.md`](demo/README.md) | **Enlace reservado** para el video; aún no grabado. |
-| [`releases/README.md`](releases/README.md) | **Descargas previstas** de los siete ZIP y el checkpoint, fuera del historial Git. |
+| [`releases/README.md`](releases/README.md) | Tres ZIP descargables, cinco activos pendientes y huellas de todos los originales, fuera del historial Git. |
 
 ## Estado de publicación
 
-La presentación PDF y el video están **pendientes**. La [Release v1.0 en borrador](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/untagged-50b89c2276f830b4fe1e) no tiene activos mientras se aclaran los derechos de redistribución de los pesos preentrenados. HAM10000 exige atribución y uso no comercial; el mirror de Kaggle declara CC BY-NC-SA 4.0. Consulte la [revisión de licencias](docs/LICENCIAS_DATOS_Y_MODELOS.md) y el [manifiesto SHA-256](releases/SHA256SUMS_RELEASE.txt). No hay una licencia seleccionada para el código propio. Los PDF y notebooks oficiales del profesor y las imágenes JPG originales de HAM10000 **no forman parte de este árbol**. La revisión local de seguridad y tamaños está documentada en [`docs/PLAN_PUBLICACION.md`](docs/PLAN_PUBLICACION.md).
+La presentación PDF y el video están **pendientes**. La [Release v1.0](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/v1.0) reúne los tres ZIP autorizados y el manifiesto; los cinco activos con checkpoints permanecen fuera por verificación de licencias, no por problemas técnicos. HAM10000 exige atribución y uso no comercial; el mirror de Kaggle declara CC BY-NC-SA 4.0. Consulte la [revisión de licencias](docs/LICENCIAS_DATOS_Y_MODELOS.md). No hay una licencia seleccionada para el código propio. Los PDF y notebooks oficiales del profesor y las imágenes JPG originales de HAM10000 **no forman parte de este árbol**. La revisión local de seguridad y tamaños está documentada en [`docs/PLAN_PUBLICACION.md`](docs/PLAN_PUBLICACION.md).
