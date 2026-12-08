@@ -74,21 +74,21 @@ Medición local del 8 de diciembre de 2026. Cada archivo se mide con `stat().st_
 
 ## B. Árbol preparado: `10_Repositorio_GitHub`
 
-**46 archivos; 945.545 bytes en total.**
+**48 archivos; 953.490 bytes en total.**
 
 ### Carpetas (contenido recursivo)
 
 | Carpeta | Archivos | Bytes |
 |---|---:|---:|
-| `.` | 46 | 945.545 |
+| `.` | 48 | 953.490 |
 | `demo/` | 1 | 694 |
-| `docs/` | 6 | 94.765 |
+| `docs/` | 7 | 100.739 |
 | `figures/` | 8 | 447.181 |
 | `kaggle/` | 3 | 116.026 |
 | `models/` | 3 | 1.913 |
 | `notebooks/` | 9 | 186.647 |
 | `presentation/` | 1 | 423 |
-| `releases/` | 2 | 4.112 |
+| `releases/` | 3 | 5.900 |
 | `results/` | 6 | 14.018 |
 | `src/` | 2 | 50.920 |
 | `tests/` | 2 | 16.819 |
@@ -103,8 +103,9 @@ Medición local del 8 de diciembre de 2026. Cada archivo se mide con `stat().st_
 | `docs/CODIGO_Y_NOTEBOOKS.md` | 4.390 |
 | `docs/GUIA_EXPLICATIVA.md` | 32.524 |
 | `docs/INFORME_FINAL.md` | 34.506 |
-| `docs/INVENTARIO_TAMANOS.md` | 7.457 |
-| `docs/PLAN_PUBLICACION.md` | 8.330 |
+| `docs/INVENTARIO_TAMANOS.md` | 7.552 |
+| `docs/LICENCIAS_DATOS_Y_MODELOS.md` | 5.535 |
+| `docs/PLAN_PUBLICACION.md` | 8.674 |
 | `docs/VERIFICACION_REQUISITOS_PROFESOR.md` | 7.558 |
 | `figures/Fase05_RAW_sampler_curvas.png` | 67.824 |
 | `figures/Test_confusion_por_imagen_absoluta.png` | 42.977 |
@@ -130,9 +131,10 @@ Medición local del 8 de diciembre de 2026. Cada archivo se mide con `stat().st_
 | `notebooks/07_Demostracion_aleatoria.ipynb` | 36.078 |
 | `notebooks/README.md` | 2.875 |
 | `presentation/README.md` | 423 |
-| `README.md` | 10.976 |
-| `releases/NOTAS_v1.0.md` | 1.021 |
-| `releases/README.md` | 3.091 |
+| `README.md` | 11.159 |
+| `releases/NOTAS_v1.0.md` | 1.836 |
+| `releases/README.md` | 3.276 |
+| `releases/SHA256SUMS_RELEASE.txt` | 788 |
 | `results/Comparacion_fase_05B_por_unidad.csv` | 3.049 |
 | `results/Consolidado_validacion_fases_01_05B.csv` | 9.212 |
 | `results/Metricas_finales_test_imagen_lesion.csv` | 553 |

@@ -1,6 +1,6 @@
 # Descargas previstas para GitHub Releases
 
-**Estado:** activos locales verificados; repositorio **privado** publicado; Release `v1.0` preparada como **borrador sin activos** hasta confirmar los permisos de redistribución. Los ocho archivos se conservan en `09_Entrega_Profesor/`. Los nombres descriptivos identifican la fase y mantienen correspondencia con los notebooks de `notebooks/`.
+**Estado:** ocho archivos originales verificados; repositorio **privado** publicado; Release `v1.0` en **borrador sin activos** por la revisión de derechos de pesos preentrenados descrita en [`docs/LICENCIAS_DATOS_Y_MODELOS.md`](../docs/LICENCIAS_DATOS_Y_MODELOS.md). Los siete ZIP y el checkpoint se conservan en `09_Entrega_Profesor/`; el [manifiesto SHA-256](SHA256SUMS_RELEASE.txt) está preparado como noveno activo. Los nombres descriptivos identifican la fase y mantienen correspondencia con los notebooks de `notebooks/`.
 
 | Activo propuesto | Notebook correspondiente | Bytes exactos | SHA-256 |
 |---|---|---:|---|
