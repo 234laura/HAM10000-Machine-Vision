@@ -1,6 +1,6 @@
 # Descargas previstas para GitHub Releases
 
-**Estado:** activos locales verificados; **ninguna Release creada ni publicada**. La etiqueta aprobada es `v1.0` y el repositorio será inicialmente **privado**. Los ocho archivos se conservan en `09_Entrega_Profesor/` y se subirán como activos de una **Release en borrador** cuando exista el repositorio remoto y estén confirmados los permisos de redistribución. Los nombres descriptivos identifican la fase y mantienen correspondencia con los notebooks de `notebooks/`.
+**Estado:** activos locales verificados; repositorio **privado** publicado; Release `v1.0` preparada como **borrador sin activos** hasta confirmar los permisos de redistribución. Los ocho archivos se conservan en `09_Entrega_Profesor/`. Los nombres descriptivos identifican la fase y mantienen correspondencia con los notebooks de `notebooks/`.
 
 | Activo propuesto | Notebook correspondiente | Bytes exactos | SHA-256 |
 |---|---|---:|---|
@@ -15,6 +15,6 @@
 
 Los ZIP de resultados y el modelo suman **4.319.477.498 bytes**. Cinco activos (fases 2, 3–4, 5, 5B y el checkpoint) exceden el límite individual de **100 MiB para Git convencional**. Los ocho quedan por debajo del límite de GitHub Releases de **2 GiB por archivo**; el mayor mide 1.579.007.026 bytes, frente a 2.147.483.648 bytes. Límite comprobado en la [documentación oficial de GitHub sobre Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
 
-**Enlace de descarga reservado:** `https://github.com/OWNER/HAM10000-Machine-Vision/releases/tag/v1.0` (sustituir `OWNER` sólo después de crear el repositorio). Hasta entonces, esta tabla y las huellas son el manifiesto local de descargas. El pequeño `kaggle/VM_KAGGLE_INPUT.zip` (114.533 bytes) sí se incluye en Git porque aporta código y manifiestos necesarios para la demostración sin imágenes originales.
+**Release privada:** [v1.0](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/v1.0). Mientras no tenga activos, esta tabla y las huellas son el manifiesto local de descargas. El pequeño `kaggle/VM_KAGGLE_INPUT.zip` (114.533 bytes) sí se incluye en Git porque aporta código y manifiestos necesarios para la demostración sin imágenes originales.
 
 La Release de fase 0 contiene los manifiestos train/val/test. Los ZIP de fases 1–5B contienen métricas de validación, configuraciones, predicciones, historiales y checkpoints de sus respectivos brazos. El ZIP de fase 6 contiene métricas y predicciones oficiales de test, matrices, ROC e intervalos. **No existe ZIP de demostración separado.** Consulte la guía técnica para el inventario interno de cada archivo.

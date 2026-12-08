@@ -1,6 +1,6 @@
 # Clasificación de lesiones cutáneas en HAM10000
 
-Proyecto académico de Visión de Máquina que compara descriptores clásicos, redes convolucionales y estrategias de desbalance para clasificar las **siete categorías** de HAM10000. Incluye los notebooks **ejecutados en Kaggle**, el código fuente comentado, resultados consolidados, figuras y la demostración reproducible. La entrega está preparada para revisión; **este repositorio aún no se ha publicado**.
+Proyecto académico de Visión de Máquina que compara descriptores clásicos, redes convolucionales y estrategias de desbalance para clasificar las **siete categorías** de HAM10000. Incluye los notebooks **ejecutados en Kaggle**, el código fuente comentado, resultados consolidados, figuras y la demostración reproducible. El repositorio se ha publicado inicialmente como **privado**.
 
 > **Resultado principal:** EfficientNetV2-S + RGB RAW + transferencia de aprendizaje + fine-tuning + aumentación exclusiva de train + Cross-Entropy + Balanced Sampler. En el test independiente obtuvo **84,20 % de accuracy por lesión** (1.120 lesiones). La meta experimental de 90 % no se alcanzó. El modelo no tiene validación clínica.
 
@@ -133,4 +133,4 @@ Los notebooks de entrenamiento y de evaluación final se conservan como **eviden
 
 ## Estado de publicación
 
-La presentación PDF, el video y las Releases están **pendientes**. No hay una licencia de redistribución seleccionada; antes de hacerlo público se debe decidir la visibilidad y confirmar derechos sobre los materiales. Los PDF y notebooks oficiales del profesor y las imágenes originales de HAM10000 **no forman parte de este árbol**. La revisión local de seguridad y tamaños está documentada en [`docs/PLAN_PUBLICACION.md`](docs/PLAN_PUBLICACION.md).
+La presentación PDF y el video están **pendientes**. La [Release v1.0](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/v1.0) se prepara como borrador sin activos hasta confirmar los permisos de redistribución. No hay una licencia de redistribución seleccionada; antes de hacerlo público se deben confirmar los derechos sobre los materiales. Los PDF y notebooks oficiales del profesor y las imágenes originales de HAM10000 **no forman parte de este árbol**. La revisión local de seguridad y tamaños está documentada en [`docs/PLAN_PUBLICACION.md`](docs/PLAN_PUBLICACION.md).

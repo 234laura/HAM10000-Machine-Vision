@@ -1,6 +1,6 @@
-# Plan de publicación de GitHub — pendiente de decisión
+# Publicación privada y preparación de Release
 
-**Se inicializó Git localmente en la rama `main`; no se ha creado un repositorio remoto ni una Release.** El usuario eligió publicar inicialmente un repositorio **privado** llamado `HAM10000-Machine-Vision`. La carpeta preparada es `10_Repositorio_GitHub/`; `09_Entrega_Profesor/` conserva los originales y no debe agregarse dentro de Git.
+El repositorio [`234laura/HAM10000-Machine-Vision`](https://github.com/234laura/HAM10000-Machine-Vision) está publicado como **privado** en la rama `main`. La carpeta de trabajo es `10_Repositorio_GitHub/`; `09_Entrega_Profesor/` conserva los originales y no debe agregarse dentro de Git. La Release `v1.0` se prepara como borrador sin activos hasta confirmar los permisos de redistribución.
 
 ## Requisitos reales de la entrega
 
@@ -17,9 +17,9 @@ Los requisitos del profesor confirmados por el usuario son **código comentado, 
 
 Se revisaron 30 archivos textuales de `09_Entrega_Profesor` y las entradas textuales pequeñas (`.json`, `.md`, `.py`, `.txt`) de los ocho ZIP locales mediante patrones para claves privadas, tokens de GitHub/AWS, correos y rutas de usuario. No aparecieron credenciales ni correos. Una auditoría histórica contiene una ruta local de usuario y **no se copió** al repositorio. Este escaneo por patrones no sustituye una revisión humana ni detecta secretos codificados o dentro de binarios.
 
-Los **PDF y notebooks oficiales del profesor** de `01_Material_Curso` no se copiaron: su autorización de redistribución no está documentada. Tampoco se copiaron los JPG originales de HAM10000. Dos notebooks ejecutados incluían 10 salidas `image/png` incrustadas; las **copias de Git** omiten esas imágenes y mantienen código, Markdown y resultados textuales. Los originales completos siguen intactos en `09_Entrega_Profesor/01_Notebooks_Ejecutados/`. Los ZIP de fase 0 y 3–4 incluyen figuras derivadas que muestran fotografías de train; si el repositorio o Release van a ser **públicos**, revisar primero la licencia y condiciones de redistribución del dataset y los permisos aplicables. La decisión de visibilidad está pendiente.
+Los **PDF y notebooks oficiales del profesor** de `01_Material_Curso` no se copiaron: su autorización de redistribución no está documentada. Tampoco se copiaron los JPG originales de HAM10000. Dos notebooks ejecutados incluían 10 salidas `image/png` incrustadas; las **copias de Git** omiten esas imágenes y mantienen código, Markdown y resultados textuales. Los originales completos siguen intactos en `09_Entrega_Profesor/01_Notebooks_Ejecutados/`. Los ZIP de fase 0 y 3–4 incluyen figuras derivadas que muestran fotografías de train; antes de **compartir esos ZIP o hacer público el repositorio**, revisar la licencia y condiciones de redistribución del dataset y los permisos aplicables.
 
-No se añadió un archivo `LICENSE` porque aún no se ha elegido una licencia para el código ni se han confirmado permisos sobre todos los materiales. El repositorio se publicará inicialmente **privado**. Hacerlo público o publicar la Release requiere una decisión posterior sobre derechos de redistribución de las figuras derivadas.
+No se añadió un archivo `LICENSE` porque aún no se ha elegido una licencia para el código ni se han confirmado permisos sobre todos los materiales. El repositorio está **privado**. Hacerlo público o publicar los activos de la Release requiere una decisión posterior sobre derechos de redistribución de las figuras derivadas.
 
 ## Controles locales previos
 
@@ -29,25 +29,22 @@ Desde PowerShell, en la raíz del workspace que contiene `10_Repositorio_GitHub/
 Set-Location '10_Repositorio_GitHub'
 python -c 'import ast; from pathlib import Path; [ast.parse(p.read_text(encoding="utf-8")) for p in Path("src").glob("*.py")]; [ast.parse(p.read_text(encoding="utf-8")) for p in Path("tests").glob("*.py")]; print("Sintaxis Python: OK")'
 git status --short
-git status --short
 ```
 
 Antes de publicar, inspeccionar `git ls-files` y confirmar que no incluye `*.pt`, los siete ZIP grandes, archivos `.env`, credenciales, imágenes originales ni materiales del curso. Las verificaciones de tamaño, sintaxis, enlaces y comentarios están realizadas. No hay `gh` instalado en este Windows; **Git y Git Credential Manager sí están disponibles**.
 
-## Autenticación y publicación privada, paso a paso
+## Autenticación y publicación privada realizadas
 
-1. En el navegador, iniciar sesión en [GitHub](https://github.com/) con la cuenta correcta y completar 2FA si se solicita. No enviar contraseña ni códigos a este chat.
-2. Crear un repositorio nuevo llamado **`HAM10000-Machine-Vision`**, seleccionar **Private** y dejar desmarcadas las opciones de inicializar README, `.gitignore` o licencia. GitHub recomienda crear el remoto vacío antes de subir un repositorio local existente. Copiar la URL HTTPS que aparece en *Quick setup*, con forma `https://github.com/OWNER/HAM10000-Machine-Vision.git`.
-3. Desde PowerShell, en la raíz del workspace, ejecutar:
+La cuenta ya está autenticada mediante Git Credential Manager y `main` se subió correctamente. La API de GitHub confirmó `private=true` y `default_branch=main`. Para consultar o actualizar el repositorio desde PowerShell:
 
 ```powershell
 Set-Location '10_Repositorio_GitHub'
-git remote add origin https://github.com/OWNER/HAM10000-Machine-Vision.git
 git remote -v
+git status --short
 git push -u origin main
 ```
 
-Sustituir `OWNER` por la cuenta elegida. En el primer `git push`, **Git Credential Manager** abrirá el navegador para autorizar el acceso HTTPS y completar 2FA si procede. No es necesario crear ni copiar un token personal. Git for Windows 2.52.0 y GCM 2.6.1 están presentes; `credential.helper=manager` está configurado. La [guía oficial de GitHub para GCM](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git?platform=windows) describe este flujo. Después del push, verificar en GitHub que el repositorio indica **Private** y contiene README, ocho notebooks, código, docs, resultados ligeros y figuras, sin ZIP grandes ni `.pt`.
+Git Credential Manager abrirá el navegador sólo si GitHub solicita renovar la sesión; no hay que enviar contraseñas ni códigos a este chat. La [guía oficial de GitHub para GCM](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git?platform=windows) describe este flujo. En GitHub, comprobar que la insignia **Private** sigue visible y que `main` contiene README, ocho notebooks, código, docs, resultados ligeros y figuras, sin ZIP grandes ni `.pt`.
 
 ## Release posterior al repositorio
 
@@ -69,11 +66,11 @@ $assets = @(
 foreach ($asset in $assets) { Get-FileHash -LiteralPath $asset -Algorithm SHA256 }
 ```
 
-En la página del repositorio privado: **Releases → Draft a new release → crear etiqueta `v1.0` sobre `main` → título `Resultados HAM10000 v1.0` → pegar el contenido de `releases/NOTAS_v1.0.md`**. Confirmar primero los permisos de redistribución de los ZIP y el checkpoint; después arrastrar los ocho archivos de `$assets` al área de binarios, esperar a que cada carga termine y elegir **Save draft**. No pulsar **Publish release** hasta verificar los ocho nombres, tamaños y SHA-256 de [`../releases/README.md`](../releases/README.md). GitHub permite hasta 2 GiB por activo y no fija límite total de tamaño de la Release según su [documentación oficial](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases); la interfaz de borradores está descrita [aquí](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). Si un activo falla, reintentar sólo ese activo, sin modificar el original. Al terminar, sustituir `OWNER` y los marcadores de presentación/video en el README por enlaces reales.
+El borrador [v1.0](https://github.com/234laura/HAM10000-Machine-Vision/releases/tag/v1.0) se reserva sin activos. Una vez confirmados los permisos de redistribución de los ZIP y el checkpoint, abrirlo en GitHub, seleccionar **Edit release**, arrastrar los ocho archivos de `$assets` al área de binarios y esperar a que cada carga termine. Guardar el borrador y verificar los ocho nombres, tamaños y SHA-256 de [`../releases/README.md`](../releases/README.md) antes de considerar su publicación. GitHub permite hasta 2 GiB por activo y no fija límite total de tamaño de la Release según su [documentación oficial](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases); la interfaz de borradores está descrita [aquí](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). Si un activo falla, reintentar sólo ese activo, sin modificar el original. Cuando existan la presentación y el video, sustituir sus marcadores por enlaces reales.
 
 ## Puntos de decisión pendientes
 
-1. Repositorio **privado** elegido; falta iniciar sesión en GitHub y crear el remoto.
+1. Repositorio **privado** creado, autenticado y publicado; la Release queda en borrador sin activos.
 2. Confirmar permisos de redistribución de las figuras derivadas de HAM10000 presentes en algunos ZIP y del checkpoint antes de adjuntar esos activos, incluso en un repositorio privado compartido.
 3. ¿Qué licencia, si alguna, se aplicará al **código propio**? No asumir que cubre dataset, pesos preentrenados o materiales del curso.
 4. Cuando existan la presentación y el video, añadir sus enlaces reales; no publicar marcadores como si fueran archivos entregados.
