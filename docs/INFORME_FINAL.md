@@ -7,11 +7,9 @@
 ## 1. Portada
 
 - **Asignatura:** Visión de Máquina
-- **Programa e institución:** [PENDIENTE DE CONFIRMAR PARA LA PORTADA]
+- **Programa e institución:** Universidad Nacional de Colombia
 - **Título:** Clasificación multiclase de lesiones cutáneas en HAM10000 mediante visión de máquina clásica y aprendizaje profundo
-- **Integrantes:** [PENDIENTE: nombres completos]
-- **Profesor:** [PENDIENTE DE CONFIRMACIÓN ADMINISTRATIVA]
-- **Ciudad y fecha de entrega:** [PENDIENTE]
+- **Integrantes:** Laura Zambrano, Jaime Zambrano y Steven Forero
 
 ## 2. Resumen y palabras clave
 
